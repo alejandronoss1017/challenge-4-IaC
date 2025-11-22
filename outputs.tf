@@ -25,6 +25,17 @@ output "sns_topic_name" {
   value       = module.sns_topic.topic_name
 }
 
+# SQS Outputs
+output "sqs_queue_url" {
+  description = "SQS queue URL"
+  value       = module.sqs.queue_url
+}
+
+output "sqs_queue_arn" {
+  description = "SQS queue ARN"
+  value       = module.sqs.queue_arn
+}
+
 # ECS Outputs
 output "ecs_cluster_arn" {
   description = "ECS cluster ARN"
