@@ -134,6 +134,10 @@ resource "aws_ecs_task_definition" "main" {
         {
           name  = "SQS_QUEUE_URL"
           value = module.sqs.queue_url
+        },
+        {
+          name  = "AWS_REGION"
+          value = var.aws_region
         }
       ]
 
