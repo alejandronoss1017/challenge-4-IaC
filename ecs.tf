@@ -70,6 +70,28 @@ resource "aws_iam_role_policy" "ecs_task_sns" {
   })
 }
 
+# Allow ECS task to consume messages from SQS
+resource "aws_iam_role_policy" "ecs_task_sqs" {
+  name = "${var.project_name}-ecs-sqs-policy"
+  role = aws_iam_role.ecs_task.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "sqs:ReceiveMessage",
+          "sqs:DeleteMessage",
+          "sqs:GetQueueAttributes",
+          "sqs:GetQueueUrl"
+        ]
+        Resource = [module.sqs.queue_arn]
+      }
+    ]
+  })
+}
+
 # CloudWatch Log Group
 resource "aws_cloudwatch_log_group" "ecs" {
   name              = "/ecs/${var.project_name}"
@@ -108,6 +130,10 @@ resource "aws_ecs_task_definition" "main" {
         {
           name  = "SNS_TOPIC_ARN"
           value = module.sns_topic.topic_arn
+        },
+        {
+          name  = "SQS_QUEUE_URL"
+          value = module.sqs.queue_url
         }
       ]
 
