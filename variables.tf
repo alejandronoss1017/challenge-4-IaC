@@ -10,6 +10,12 @@ variable "project_name" {
   default     = "my-project"
 }
 
+variable "repository_name" {
+  description = "Repository name"
+  type        = string
+  default     = "challenge-4/orchestrator"
+}
+
 # VPC Variables
 variable "vpc_cidr" {
   description = "CIDR block for VPC"
@@ -51,13 +57,13 @@ variable "ecs_task_memory" {
 variable "container_image" {
   description = "Container image for ECS task"
   type        = string
-  default     = "nginx:latest"
+  default     = "public.ecr.aws/a7x9j8u1/challenge-4/orchestrator:latest"
 }
 
 variable "container_port" {
   description = "Container port"
   type        = number
-  default     = 80
+  default     = 8080
 }
 
 variable "desired_count" {
